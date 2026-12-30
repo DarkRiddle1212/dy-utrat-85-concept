@@ -2,8 +2,11 @@
 
 **Concept mockup — not the official website.** Prepared independently by Emmanuel to show how
 Instagram interest and comment-section price questions could become clear WhatsApp booking requests.
-It is not published, endorsed or operated by DY UTRAT 85 Salon & Spa, and no part of it should go
-live as the salon's site until the business has reviewed and approved it.
+It has not been endorsed or adopted by DY UTRAT 85 Salon & Spa, and nothing in it should be
+presented as the salon's live site until the business has reviewed and approved it.
+
+- **Live preview (GitHub Pages):** https://darkriddle1212.github.io/dy-utrat-85-concept/
+- **Repository:** https://github.com/DarkRiddle1212/dy-utrat-85-concept
 
 ---
 
@@ -20,7 +23,8 @@ for hosting.
 
 ```
 dy-utrat-85-concept/
-├─ index.html                  ← host / send this one file
+├─ index.html                  ← the deployed file
+├─ .nojekyll                   tells GitHub Pages to serve files as-is
 ├─ README.md
 ├─ _src/                       source before inlining (edit here, then rebuild)
 │  ├─ index.template.html      markup, with __TOKENS__ for CSS/JS/images/links
@@ -160,27 +164,46 @@ setup.
 
 ## 6. Hosting and sending it
 
-The page is fully static — any web host or static host works. Upload `index.html` (or the whole
+**This project is already deployed on GitHub Pages.** The public repository
+`https://github.com/DarkRiddle1212/dy-utrat-85-concept` serves `index.html` from the `main` branch
+(root, legacy Pages build with `.nojekyll`) at
+**https://darkriddle1212.github.io/dy-utrat-85-concept/**.
+
+To update the live page:
+
+```powershell
+cd "C:\Users\HT COMPUTERS\Desktop\new work\dy-utrat-85-concept"
+python _src\build.py
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+GitHub Pages rebuilds automatically after each push (usually under a minute). If the GitHub CLI is
+installed, `gh auth login` and `gh auth setup-git` keep HTTPS pushes authenticated; otherwise Git
+Credential Manager prompts for GitHub sign-in.
+
+The page is fully static, so any other web host works too. Upload `index.html` (or the whole
 folder; the other files are unused at runtime but harmless).
 
-**Option A — Netlify Drop (fastest, free HTTPS)**
+**Other option — Netlify Drop (free HTTPS)**
 1. Go to `https://app.netlify.com/drop`.
 2. Drag the `dy-utrat-85-concept` folder (or just `index.html`) onto the page.
 3. Netlify gives you a URL such as `https://random-name.netlify.app`. Rename the site under
    *Site configuration → Change site name* to something like `dy-utrat-85-concept`.
 4. Open the URL on a phone and desktop to check, then send it.
 
-**Option B — Cloudflare Pages**
+**Other option — Cloudflare Pages**
 1. Sign in at `https://dash.cloudflare.com` → *Workers & Pages* → *Create* → *Pages* →
    *Upload assets*.
 2. Name the project, upload the folder containing `index.html`, and *Deploy site*.
 
-**Option C — GitHub Pages**
-1. Create a repository, add `index.html` to the root of `main`.
+**Already set up — GitHub Pages (manual recreation)**
+1. Create a public repository and push these files to `main` with `index.html` at the root.
 2. *Settings → Pages → Build and deployment*: source *Deploy from a branch*, branch `main`, folder
    `/ (root)` → Save. The URL appears at the top of the Pages settings after a minute or two.
 
-**Option D — existing hosting / cPanel**
+**Other option — existing hosting / cPanel**
 Upload `index.html` into the public web root (or a subfolder such as `/concept/`).
 
 **Before you send the link**
@@ -243,6 +266,12 @@ Tested in headless Google Chrome (via Puppeteer) against the built `index.html`:
   static.
 - **Visual review:** screenshots at 1440, 1024, 768, 390 and 320 px (full pages, hero and each
   section), including error, result and Hausa states.
+- **Live GitHub Pages deployment:** the served `index.html` was byte-identical to the local build
+  (matching SHA-256, `text/html; charset=utf-8`, 794,968 bytes). 18/18 checks passed against the
+  live URL: HTTP 200, no failed requests, all three fonts and both photos loaded, reveals and seal
+  animation ran, strict WhatsApp link encoding, Book Spa preselection, a full live booking submit
+  decoding to the exact message, EN/HA toggle, and no overflow or console errors on desktop and
+  mobile.
 
 **Not tested:** physical iOS/Android devices, Safari/Firefox, real WhatsApp delivery (the URL was
 verified by decoding its text, not by sending a message), and screen-reader output. A quick check on
