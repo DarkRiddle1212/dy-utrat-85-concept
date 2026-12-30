@@ -297,11 +297,11 @@ Tested in headless Google Chrome (via Puppeteer) against the built `index.html`:
 - **Visual review:** screenshots at 1440, 1024, 768, 390 and 320 px (full pages, hero and each
   section), including error, result and Hausa states.
 - **Live GitHub Pages deployment:** the served `index.html` was byte-identical to the local build
-  (matching SHA-256, `text/html; charset=utf-8`, 794,968 bytes). 18/18 checks passed against the
-  live URL: HTTP 200, no failed requests, all three fonts and both photos loaded, reveals and seal
-  animation ran, strict WhatsApp link encoding, Book Spa preselection, a full live booking submit
-  decoding to the exact message, EN/HA toggle, and no overflow or console errors on desktop and
-  mobile.
+  (matching SHA-256 `7076e53b130a…`, `text/html; charset=utf-8`, 810,972 bytes). 18/18 checks
+  passed against the live URL: HTTP 200, no failed requests, all three fonts and both photos loaded,
+  reveals and seal animation ran, strict WhatsApp link encoding, Book Spa preselection, a full live
+  booking submit decoding to the exact message, EN/HA toggle, and no overflow or console errors on
+  desktop and mobile.
 
 **Not tested:** physical iOS/Android devices, Safari/Firefox, real WhatsApp delivery (the URL was
 verified by decoding its text, not by sending a message), and screen-reader output. A quick check on
