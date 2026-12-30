@@ -287,7 +287,7 @@ Tested in headless Google Chrome (via Puppeteer) against the built `index.html`:
   skip link, labels on all fields, one `h1` with no heading-level skips, no duplicate IDs, landmark
   regions, descriptive alt text, `prefers-reduced-motion` shows all content with seal and stamp
   static.
-- **Motion & redesign (19 extra checks passed):** no unreplaced build tokens; no Fraunces references;
+- **Motion & redesign (19 extra checks passed):** no unreplaced build tokens; no leftover font references;
   no remote script/link/image tags; all seven section `h2`s split into word masks with heading text
   intact; hero title and entrance elements settle visible; stagger indices assigned; scroll-progress
   bar and scrolled header state update; pointer glow tracks the cursor; after a full scroll every
