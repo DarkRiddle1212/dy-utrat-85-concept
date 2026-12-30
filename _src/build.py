@@ -38,8 +38,8 @@ def main():
     css = "\n".join(read_text(os.path.join(SRC, name)) for name in css_files)
 
     fonts = {
-        "__FONT_FRAUNCES_NORMAL__": os.path.join(ROOT, "fonts", "fraunces-normal-latin.woff2"),
-        "__FONT_FRAUNCES_ITALIC__": os.path.join(ROOT, "fonts", "fraunces-italic-latin.woff2"),
+        "__FONT_CORMORANT_NORMAL__": os.path.join(ROOT, "fonts", "cormorant-normal-latin.woff2"),
+        "__FONT_CORMORANT_ITALIC__": os.path.join(ROOT, "fonts", "cormorant-italic-latin.woff2"),
         "__FONT_MANROPE__": os.path.join(ROOT, "fonts", "manrope-normal-latin.woff2"),
     }
     font_report = []

@@ -12,7 +12,7 @@ presented as the salon's live site until the business has reviewed and approved 
 
 ## 1. The deliverable
 
-**`index.html`** (about 795 KB) is the whole site in one file:
+**`index.html`** (about 811 KB) is the whole site in one file:
 
 - one page: HTML, CSS and JavaScript are inline;
 - fonts and photographs are base64-embedded — **zero external requests** on load;
@@ -38,46 +38,69 @@ dy-utrat-85-concept/
 │  ├─ henna-hero.webp          1000×1500
 │  └─ henna-bridal.webp        780×1040
 └─ fonts/                      WOFF2 latin subsets (SIL Open Font License)
-   ├─ fraunces-normal-latin.woff2
-   ├─ fraunces-italic-latin.woff2
+   ├─ cormorant-normal-latin.woff2
+   ├─ cormorant-italic-latin.woff2
    └─ manrope-normal-latin.woff2
 ```
 
 ---
 
-## 2. Design direction — "Kano editorial luxury: Indigo, Lalle & Brass"
+## 2. Design direction — "Espresso, camel gold & cream editorial"
 
-A warm paper page with deep indigo and henna-red ink and restrained brass detail; closer to a
-considered print journal or a tailor's ledger than to a typical salon template.
+A dark espresso cover with warm golden light, an oversized high-contrast serif headline and one
+camel-gold italic accent word; cream pill buttons with circular arrow badges, thin circular linework
+and an orbiting badge. Cream reading sections alternate with dark ones so the page reads like a
+boutique beauty editorial rather than a typical salon template.
 
 | Token | Hex | Used for |
 | --- | --- | --- |
-| Paper | `#F4ECDD` | page background |
-| Sand | `#EADDC7` | process section, subtle panels |
-| Ink | `#1E1813` | body text, footer |
-| Indigo / deep | `#16263F` / `#0D1A2D` | hero CTA, bridal section, booking ticket, contact panel |
-| Henna / deep / bright | `#9A4126` / `#7B3120` / `#B65331` | italic display accents, deposit section |
-| Brass / light | `#C4985A` / `#E5C48F` | rules, eyebrows, medallion line work |
+| Espresso / deep | `#17100C` / `#0E0906` | hero, bridal, deposit, booking and footer grounds |
+| Espresso soft / cocoa | `#251911` / `#33231A` | raised dark panels, open treatment panel, hovers |
+| Camel / light / deep | `#D8AD80` / `#EFD2AF` / `#7E522E` | italic display accents, eyebrows, rings, marquee, focus rings on light |
+| Cream / soft / deep | `#F4EDE2` / `#FBF7F0` / `#E9DFD0` | light grounds, services, visit, ticket, header pill |
+| Ink / soft | `#1C140F` / `#5E4D41` | body text and secondary text on cream surfaces |
 
-- **Type:** *Fraunces* (variable serif, roman + italic) for display; *Manrope* (variable sans) for
-  body and UI. Both are embedded as latin-subset WOFF2 files.
-- **Layout:** asymmetric editorial grid, numbered sections, hairline rules, an arch-framed hero photo
-  with a booking-slip overlay, a six-row treatment ledger (01–06) instead of identical cards, an indigo
-  bridal/henna spread with a line-drawn seal medallion, a henna-red deposit section written as a
-  *proposed* flow, a contact panel, and the booking form presented as a paper ticket with a live
-  message preview.
-- **Motifs:** Kano indigo cloth weave texture, henna-line florals, stamps and ledger numbering —
-  all original line-art SVG, no icon fonts, no emoji.
-- **Motion:** a staggered hero entrance, one-time scroll reveals, a stamp settle, and a drawn henna
-  seal. Only `transform`, `opacity` and `stroke` animate; hover effects are gated behind
-  `(hover: hover) and (pointer: fine)`; `prefers-reduced-motion: reduce` disables everything and
-  shows all content immediately.
+- **Type:** *Cormorant Garamond* (variable serif, roman + italic) for display and *Manrope* (variable
+  sans) for body and UI. Both are embedded as latin-subset WOFF2 files (three faces in total).
+- **Layout:** hero split between a masked three-line headline and a warm duotone portrait inside a
+  thin gold ring with an orbiting SVG badge, floating booking slip and stand-in label; a three-column
+  numbered strip (01 / 02 / 03) with vertical separators; a camel-and-cream service ribbon; a cream
+  treatments ledger that opens into a dark detail panel; an espresso bridal/henna spread with a
+  drawn line-art seal medallion; a dark deposit section written as a *proposed* flow with a stamp; a
+  cream visit/contact panel with an orbit; an espresso booking section carrying a cream paper
+  ticket with a live message preview; and a footer ribbon.
+- **Motifs:** circular linework, thin rings and dashed orbits, seals, stamps, film grain and ledger
+  numbering — all original line-art, no icon fonts and no emoji.
+- **Motion:** see the list below; every animation is CSS/IntersectionObserver-based, hover effects
+  are gated behind `(hover: hover) and (pointer: fine)`, and `prefers-reduced-motion: reduce`
+  disables movement and shows all content immediately.
+
+### Animation inventory
+
+- **Global:** thin scroll-progress bar along the top edge; sticky header that switches to a denser
+  scrolled state past 24 px; pulsing "concept mockup" dot; smooth anchor scrolling.
+- **Hero entrance (staggered on load):** eyebrow and masked headline lines rise word-block by word-block;
+  copy, buttons and notes fade up; the portrait stage rises and unmasks; the gold ring and dashed
+  orbit scale in; the booking slip slides in and then floats gently.
+- **Ambient / looping:** slow-drifting warm glows and ray shimmer behind the hero, bridal and contact
+  areas; film grain; a spinning dashed hero ring; a slowly orbiting badge; a rotating circular seal
+  whose petals draw on scroll (`sealDraw`); a gently breathing bridal ring and seal; a floating
+  deposit stamp; the service ribbon and footer marquee scroll continuously.
+- **Pointer & scroll:** pointer-tracked warm glow layer in the hero (fine pointers only); soft
+  scroll parallax on the hero portrait and bridal frame; heading words reveal one after another via
+  word masks; lists and grids stagger in; side visuals slide in from the right; the bridal seal
+  strokes draw as it enters; a post-scroll safety net reveals anything left above the fold after
+  fast scrolling.
+- **UI transitions:** accordion panels animate open/closed with their content and artwork sliding
+  in; buttons, cards, links, arrows and orbs have hover/press micro-motion; language toggle pill and
+  Hausa notice animate; form preview, errors and the WhatsApp result panel transition in; mobile
+  action bar slides out of the way around the booking section.
 
 ### Sections on the page
 
 1. Concept bar (persistent) + header with nav, EN / HA draft toggle and "Book a visit".
 2. Hero with booking-slip overlay and direct WhatsApp / call links.
-3. Indigo service ribbon.
+3. Camel-and-cream service ribbon (slow marquee, repeated again above the footer).
 4. **Treatments** — `<details>` ledger for Henna, Facial, Hydra Facial, Spa, Hair, Pedicure; each
    shows "Price confirmed on booking" plus a Book button (preselects the treatment in the form and
    scrolls to it) and an Ask link (opens WhatsApp with a treatment-specific question).
@@ -122,8 +145,8 @@ invented reviews, ratings, client counts, opening hours, awards, staff names or 
 | **Contact details** | As supplied | Confirm the WhatsApp number is the one the salon answers bookings on. |
 | **Launch features mentioned in the footer** | Described as belonging to the proposed setup, not built in this static demo | If requested: approved prices, deposit option, WhatsApp confirmation, reminders, enquiry tracker. |
 
-Credits currently in the footer: Pexels photo IDs 31563147 and 34638926; Fraunces & Manrope under the
-SIL Open Font License.
+Credits currently in the footer: Pexels photo IDs 31563147 and 34638926; Cormorant Garamond & Manrope
+under the SIL Open Font License.
 
 ---
 
@@ -264,6 +287,13 @@ Tested in headless Google Chrome (via Puppeteer) against the built `index.html`:
   skip link, labels on all fields, one `h1` with no heading-level skips, no duplicate IDs, landmark
   regions, descriptive alt text, `prefers-reduced-motion` shows all content with seal and stamp
   static.
+- **Motion & redesign (19 extra checks passed):** no unreplaced build tokens; no Fraunces references;
+  no remote script/link/image tags; all seven section `h2`s split into word masks with heading text
+  intact; hero title and entrance elements settle visible; stagger indices assigned; scroll-progress
+  bar and scrolled header state update; pointer glow tracks the cursor; after a full scroll every
+  reveal, split word and stagger child is in and visible; looping animations active (`sealDraw`,
+  ribbon marquee, footer marquee, orbit spin); reduced motion shows split words, stagger children and
+  hero copy immediately with no transforms and `scroll-behavior: auto`; zero console/page errors.
 - **Visual review:** screenshots at 1440, 1024, 768, 390 and 320 px (full pages, hero and each
   section), including error, result and Hausa states.
 - **Live GitHub Pages deployment:** the served `index.html` was byte-identical to the local build
